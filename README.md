@@ -42,12 +42,13 @@ frontend/          page web
 | GET | /api/tasks | liste des tâches |
 | POST | /api/tasks | ajouter `{ "title": "..." }` |
 | PATCH | /api/tasks/:id | terminer `{ "done": true }` |
+| DELETE | /api/tasks/:id | supprimer |
 
 ## Feuille de route
 
 - [x] 1. Ajouter et afficher les tâches
 - [x] 2. Marquer une tâche comme terminée
-- [ ] 3. Supprimer une tâche
+- [x] 3. Supprimer une tâche
 - [ ] 4. Date d'échéance (nouvelle migration)
 - [ ] 5. Filtrer les tâches (toutes / à faire / terminées)
 
