@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma todo-liste</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Ma todo-liste</h1>
+    <form id="formulaire">
+      <input id="titre" type="text" maxlength="200" placeholder="Nouvelle tâche…" aria-label="Nouvelle tâche" required>
+      <button>Ajouter</button>
+    </form>
+    <p id="message" role="alert"></p>
+    <ul id="liste"></ul>
+    <p id="compteur"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
