@@ -11,7 +11,8 @@ async function api(url, method = 'GET', body) {
     headers: body && { 'Content-Type': 'application/json' },
     body: body && JSON.stringify(body),
   });
-  const data = await res.json();
+  // 204 = succès sans contenu (suppression)
+  const data = res.status === 204 ? null : await res.json();
   if (!res.ok) throw new Error(data.error);
   return data;
 }
@@ -38,7 +39,17 @@ function creerLigne(task) {
 
   const label = document.createElement('label');
   label.append(case_, texte);
-  li.append(label);
+  const supprimer = document.createElement('button');
+  supprimer.type = 'button';
+  supprimer.className = 'supprimer';
+  supprimer.textContent = 'Supprimer';
+  supprimer.addEventListener('click', () => {
+    if (confirm(`Supprimer « ${task.title} » ?`)) {
+      executer(() => api(`/api/tasks/${task.id}`, 'DELETE'));
+    }
+  });
+
+  li.append(label, supprimer);
   return li;
 }
 

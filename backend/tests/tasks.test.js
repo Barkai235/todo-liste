@@ -45,3 +45,11 @@ test('fonctionnalité 2 : terminer une tâche', async () => {
 test('terminer une tâche inexistante renvoie 404', async () => {
   assert.equal((await envoyer(`${base}/9999`, 'PATCH', { done: true })).status, 404);
 });
+
+test('fonctionnalité 3 : supprimer une tâche', async () => {
+  const task = await (await envoyer(base, 'POST', { title: 'À supprimer' })).json();
+  assert.equal((await fetch(`${base}/${task.id}`, { method: 'DELETE' })).status, 204);
+  const liste = await (await fetch(base)).json();
+  assert.ok(!liste.some((t) => t.id === task.id));
+  assert.equal((await fetch(`${base}/${task.id}`, { method: 'DELETE' })).status, 404);
+});

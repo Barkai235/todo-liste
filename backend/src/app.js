@@ -41,6 +41,17 @@ export function createApp(db) {
     res.json(task);
   });
 
+  // Fonctionnalité 3 : supprimer une tâche
+  app.delete('/api/tasks/:id', async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
+      return res.status(400).json({ error: 'Requête invalide.' });
+    }
+    const [task] = await db.query('DELETE FROM tasks WHERE id = $1 RETURNING id', [id]);
+    if (!task) return res.status(404).json({ error: 'Tâche introuvable.' });
+    res.status(204).end();
+  });
+
   // Gestion des erreurs : on journalise le détail, on ne le montre pas à l'utilisateur
   app.use((err, req, res, next) => {
     const status = err.status ?? 500;
